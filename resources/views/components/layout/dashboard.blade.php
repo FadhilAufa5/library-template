@@ -15,9 +15,12 @@
 <body class="bg-slate-100 font-sans antialiased flex min-h-screen overflow-x-hidden">
 
     {{-- Mobile Overlay --}}
-    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm transition-opacity duration-300 opacity-0 relative"></div>
+    <div id="sidebar-overlay"
+        class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm transition-opacity duration-300 opacity-0 relative">
+    </div>
 
-    <aside id="sidebar" class="w-60 bg-slate-900 text-slate-400 flex flex-col flex-shrink-0 min-h-screen fixed inset-y-0 left-0 z-50 transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 ease-in-out">
+    <aside id="sidebar"
+        class="w-60 bg-slate-900 text-slate-400 flex flex-col flex-shrink-0 min-h-screen fixed inset-y-0 left-0 z-50 transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 ease-in-out">
 
 
         <a href="{{ route('dashboard') }}"
@@ -73,6 +76,7 @@
                 Favorit Saya
             </a>
 
+            @if(Auth::user()->role === 'admin')
             <a href="{{ route('books.index') }}" id="sidebar-books"
                 class="flex items-center gap-2.5 px-5 py-2.5 text-sm font-medium transition-all duration-150 border-l-[3px] no-underline
                       {{ request()->routeIs('books.*') ? 'bg-slate-800 text-white border-indigo-500' : 'border-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-200' }}">
@@ -82,6 +86,22 @@
                 </svg>
                 Kelola Buku
             </a>
+            @endif
+
+            @if(Auth::user()->role === 'admin')
+            <a href="{{ route('users.index') }}" id="sidebar-users"
+                class="flex items-center gap-2.5 px-5 py-2.5 text-sm font-medium transition-all duration-150 border-l-[3px] no-underline
+                      {{ request()->routeIs('users.*') ? 'bg-slate-800 text-white border-indigo-500' : 'border-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-200' }}">
+                <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Kelola Pengguna
+            </a>
+            @endif
 
             <p class="text-[0.6875rem] font-bold tracking-widest uppercase text-slate-600 px-5 mt-5 mb-1">Akun</p>
 
@@ -129,14 +149,19 @@
     <div class="flex-1 flex flex-col overflow-auto min-w-0">
 
 
-        <div class="bg-white border-b border-slate-200 px-4 md:px-6 py-4 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+        <div
+            class="bg-white border-b border-slate-200 px-4 md:px-6 py-4 flex items-center justify-between sticky top-0 z-30 shadow-sm">
             <div class="flex items-center gap-3">
-                <button id="dashboard-hamburger" class="md:hidden p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors focus:ring-2 focus:ring-indigo-500/30 outline-none">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                <button id="dashboard-hamburger"
+                    class="md:hidden p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors focus:ring-2 focus:ring-indigo-500/30 outline-none">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
-                <h1 class="text-base md:text-lg font-bold text-slate-900 truncate max-w-[200px] sm:max-w-xs">{{ $title ?? 'Dashboard' }}</h1>
+                <h1 class="text-base md:text-lg font-bold text-slate-900 truncate max-w-[200px] sm:max-w-xs">
+                    {{ $title ?? 'Dashboard' }}
+                </h1>
             </div>
             <div class="flex items-center gap-2">
                 <span class="text-sm text-slate-500">Halo, <strong
@@ -164,7 +189,7 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebar-overlay');
             const hamburger = document.getElementById('dashboard-hamburger');
@@ -186,8 +211,8 @@
                 }
             }
 
-            if(hamburger) hamburger.addEventListener('click', toggleSidebar);
-            if(overlay) overlay.addEventListener('click', toggleSidebar);
+            if (hamburger) hamburger.addEventListener('click', toggleSidebar);
+            if (overlay) overlay.addEventListener('click', toggleSidebar);
         });
     </script>
 </body>

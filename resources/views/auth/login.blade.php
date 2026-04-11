@@ -22,7 +22,7 @@
                         </svg>
                     </div>
                     <span class="text-xl font-extrabold text-slate-900 tracking-tight">A'<span
-                            class="text-blue-500">Library</span></span>
+                            class="text-blue-500">uhuyy</span></span>
                 </a>
                 <p class="text-sm text-slate-500">Masuk ke akun anggota kamu</p>
             </div>
